@@ -34,3 +34,22 @@ ALTER TABLE zajecia_grupowe
     ADD CONSTRAINT zajecia_czas_chk CHECK (czas_trwania > 0);
 ALTER TABLE wejscia_do_klubu
     ADD CONSTRAINT wejscia_daty_chk CHECK (data_czas_wyjscia IS NULL OR data_czas_wyjscia >= data_czas_wejscia);
+-- 3. Uzupełnienie unikalności i reguł dziedzinowych
+ALTER TABLE promocje
+    ADD CONSTRAINT promocje_nazwa_uq UNIQUE (nazwa_promocji);
+ALTER TABLE kody_pocztowe
+    ADD CONSTRAINT kody_pocztowe_format_chk CHECK (REGEXP_LIKE(kod_pocztowy, '^[0-9]{2}-[0-9]{3}$'));
+ALTER TABLE Klienci
+    ADD CONSTRAINT klienci_tel_chk CHECK (REGEXP_LIKE(nr_telefonu, '^\+?[0-9]{9,12}$'));
+ALTER TABLE Pracownicy
+    ADD CONSTRAINT pracownicy_tel_chk CHECK (REGEXP_LIKE(nr_telefonu, '^\+?[0-9]{9,12}$'));
+ALTER TABLE karnety
+    ADD CONSTRAINT karnety_status_chk CHECK (status_karnetu IN ('Aktywny', 'Wygasły', 'Anulowany'));
+ALTER TABLE karnety
+    ADD CONSTRAINT karnety_zakup_chk CHECK (wazny_od >= data_zakupu);
+ALTER TABLE platnosci
+    ADD CONSTRAINT platnosci_status_chk CHECK (status_platnosci IN ('Opłacona', 'Oczekująca', 'Odrzucona', 'Anulowana'));
+ALTER TABLE sprzet
+    ADD CONSTRAINT sprzet_stan_chk CHECK (stan_techniczny IN ('Sprawny', 'W serwisie', 'Wycofany'));
+ALTER TABLE wejscia_do_klubu
+    ADD CONSTRAINT wejscia_szafka_chk CHECK (nr_szafki IS NULL OR nr_szafki > 0);
