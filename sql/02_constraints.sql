@@ -53,3 +53,24 @@ ALTER TABLE sprzet
     ADD CONSTRAINT sprzet_stan_chk CHECK (stan_techniczny IN ('Sprawny', 'W serwisie', 'Wycofany'));
 ALTER TABLE wejscia_do_klubu
     ADD CONSTRAINT wejscia_szafka_chk CHECK (nr_szafki IS NULL OR nr_szafki > 0);
+
+ALTER TABLE sale
+	ADD CONSTRAINT sale_numer_chk CHECK (numer_sali > 0);
+ALTER TABLE zajecia_grupowe
+	ADD CONSTRAINT zajecia_grupowe_sala_uq UNIQUE (sale_numer_sali, data_zajec);
+ALTER TABLE ZAJECIA_GRUPOWE
+	ADD CONSTRAINT zajecia_grupowe_trener_uq UNIQUE (Pracownicy_ID_pracownika, data_zajec);
+ALTER TABLE KLIENCI
+	ADD CONSTRAINT klienci_imie_chk CHECK (REGEXP_LIKE(imie, '^[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż -]+$'));
+ALTER TABLE KLIENCI
+	ADD CONSTRAINT klienci_nazwisko_chk CHECK (REGEXP_LIKE(nazwisko, '^[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż -]+$'));
+ALTER TABLE pracownicy
+	ADD CONSTRAINT pracownicy_imie_chk CHECK (REGEXP_LIKE(imie, '^[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż -]+$'));
+ALTER TABLE pracownicy
+	ADD CONSTRAINT pracownicy_nazwisko_chk CHECK (REGEXP_LIKE(nazwisko, '^[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż -]+$'));
+
+SELECT table_name, constraint_name, constraint_type
+FROM user_constraints
+WHERE constraint_type IN ('U', 'C')
+  AND constraint_name NOT LIKE 'SYS\_%' ESCAPE '\'
+ORDER BY table_name, constraint_name;
