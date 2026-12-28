@@ -18,7 +18,6 @@ CREATE TABLE karnety
      status_karnetu                      VARCHAR2 (30 CHAR)  NOT NULL , 
      Klienci_ID_klienta                  INTEGER  NOT NULL , 
      Pracownicy_ID_pracownika            INTEGER  NOT NULL , 
---  ERROR: Column name length exceeds maximum allowed length(30) 
      rodzaje_karnetow_ID_rodzaju_karnetu INTEGER  NOT NULL , 
      promocje_id_promocji                INTEGER 
     ) 
@@ -62,7 +61,6 @@ CREATE TABLE platnosci
      data_platnosci                        DATE  NOT NULL , 
      status_platnosci                      VARCHAR2 (50 CHAR)  NOT NULL , 
      karnety_ID_karnetu                    INTEGER  NOT NULL , 
---  ERROR: Column name length exceeds maximum allowed length(30) 
      rodzaj_platnosci_ID_rodzaju_platnosci INTEGER  NOT NULL 
     ) 
 ;
@@ -332,7 +330,6 @@ ALTER TABLE zapisy_na_zajecia
     ) 
 ;
 
---  ERROR: FK name length exceeds maximum allowed length(30) 
 ALTER TABLE zapisy_na_zajecia 
     ADD CONSTRAINT zapisy_na_zajecia_zajecia_grupowe_FK FOREIGN KEY 
     ( 
@@ -344,47 +341,9 @@ ALTER TABLE zapisy_na_zajecia
     ) 
 ;
 
+-- Indeksy na kluczach obcych
+CREATE INDEX idx_karnety_klient ON karnety (Klienci_ID_klienta);
+CREATE INDEX idx_platnosci_karnet ON platnosci (karnety_ID_karnetu);
+CREATE INDEX idx_wejscia_klient ON wejscia_do_klubu (Klienci_ID_klienta);
+CREATE INDEX idx_sprzet_sala ON sprzet (sale_numer_sali);
 
-
--- Oracle SQL Developer Data Modeler Summary Report: 
--- 
--- CREATE TABLE                            14
--- CREATE INDEX                             0
--- ALTER TABLE                             28
--- CREATE VIEW                              0
--- ALTER VIEW                               0
--- CREATE PACKAGE                           0
--- CREATE PACKAGE BODY                      0
--- CREATE PROCEDURE                         0
--- CREATE FUNCTION                          0
--- CREATE TRIGGER                           0
--- ALTER TRIGGER                            0
--- CREATE COLLECTION TYPE                   0
--- CREATE STRUCTURED TYPE                   0
--- CREATE STRUCTURED TYPE BODY              0
--- CREATE CLUSTER                           0
--- CREATE CONTEXT                           0
--- CREATE DATABASE                          0
--- CREATE DIMENSION                         0
--- CREATE DIRECTORY                         0
--- CREATE DISK GROUP                        0
--- CREATE ROLE                              0
--- CREATE ROLLBACK SEGMENT                  0
--- CREATE SEQUENCE                          0
--- CREATE MATERIALIZED VIEW                 0
--- CREATE MATERIALIZED VIEW LOG             0
--- CREATE SYNONYM                           0
--- CREATE TABLESPACE                        0
--- CREATE USER                              0
--- 
--- DROP TABLESPACE                          0
--- DROP DATABASE                            0
--- 
--- REDACTION POLICY                         0
--- 
--- ORDS DROP SCHEMA                         0
--- ORDS ENABLE SCHEMA                       0
--- ORDS ENABLE OBJECT                       0
--- 
--- ERRORS                                   3
--- WARNINGS                                 0

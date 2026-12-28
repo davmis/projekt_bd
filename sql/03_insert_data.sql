@@ -47,13 +47,13 @@ INSERT INTO Klienci (
 INSERT INTO Pracownicy (
     ID_pracownika, imie, nazwisko, nr_telefonu, email, stanowiska_ID_stanowiska
 ) VALUES (
-    1, 'Piotr', 'Zieliński', '+48600100200', 'piotr.zielinski@gmail.pl', 1
+    1, 'Piotr', 'Zieliński', '+48600100200', 'piotr.zielinski@silownia.pl', 1
 );
 
 INSERT INTO Pracownicy (
     ID_pracownika, imie, nazwisko, nr_telefonu, email, stanowiska_ID_stanowiska
 ) VALUES (
-    2, 'Katarzyna', 'Wójcik', '+48600100201', 'katarzyna.wojcik@gmail.pl', 2
+    2, 'Katarzyna', 'Wójcik', '+48600100201', 'katarzyna.wojcik@silownia.pl', 2
 );
 
 INSERT INTO sprzet (
@@ -84,24 +84,6 @@ INSERT INTO platnosci (
     1, 162.00, DATE '2026-12-01', 'Opłacona', 1, 1
 );
 
-INSERT INTO wejscia_do_klubu (
-    ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta
-) VALUES (
-    1, DATE '2026-12-09', NULL, 12, 1
-);
-
-INSERT INTO zajecia_grupowe (
-    ID_zajec, nazwa_zajec, data_zajec, czas_trwania,
-    Pracownicy_ID_pracownika, sale_numer_sali
-) VALUES (
-    1, 'Trening obwodowy', DATE '2026-12-10', 60, 2, 1
-);
-
-INSERT INTO zapisy_na_zajecia (
-    data_zapisu, Klienci_ID_klienta, zajecia_grupowe_ID_zajec
-) VALUES (
-    DATE '2026-12-09', 1, 1
-);
 
 COMMIT;
 
@@ -245,7 +227,7 @@ INSERT INTO SPRZET (ID_sprzetu, nazwa_sprzetu, producent, stan_techniczny, sale_
 INSERT into sprzet (ID_sprzetu, nazwa_sprzetu, producent, stan_techniczny, sale_numer_sali)
 	VALUES (12, 'Maty do jogi komplet', 'Reebok', 'Sprawny', 6);
 
--- karnety (klient 15 specjalnie bez karnetu pod LEFT JOIN)
+-- karnety (klient 15 bez karnetu)
 INSERT INTO KARNETY (ID_karnetu, data_zakupu, wazny_od, wazny_do, status_karnetu, Klienci_ID_klienta, Pracownicy_ID_pracownika, rodzaje_karnetow_ID_rodzaju_karnetu, promocje_id_promocji)
 	VALUES (2, DATE '2026-10-01', DATE '2026-10-01', DATE '2026-10-31', 'Wygasły', 1, 1, 1, NULL);
 INSERT into karnety (ID_karnetu, data_zakupu, wazny_od, wazny_do, status_karnetu, Klienci_ID_klienta, Pracownicy_ID_pracownika, rodzaje_karnetow_ID_rodzaju_karnetu, promocje_id_promocji)
@@ -271,7 +253,7 @@ INSERT into KARNETY (ID_karnetu, data_zakupu, wazny_od, wazny_do, status_karnetu
 INSERT INTO karnety (ID_karnetu, data_zakupu, wazny_od, wazny_do, status_karnetu, Klienci_ID_klienta, Pracownicy_ID_pracownika, rodzaje_karnetow_ID_rodzaju_karnetu, promocje_id_promocji)
 	VALUES (13, DATE '2026-12-10', DATE '2026-12-10', DATE '2027-03-10', 'Aktywny', 12, 5, 2, 3);
 INSERT INTO KARNETY (ID_karnetu, data_zakupu, wazny_od, wazny_do, status_karnetu, Klienci_ID_klienta, Pracownicy_ID_pracownika, rodzaje_karnetow_ID_rodzaju_karnetu, promocje_id_promocji)
-	VALUES (14, DATE '2026-12-11', DATE '2026-12-12', DATE '2027-01-11', 'Aktywny', 13, 1, 4, NULL);
+	VALUES (14, DATE '2026-12-11', DATE '2026-12-12', DATE '2027-01-11', 'Aktywny', 13, 1, 1, NULL);
 INSERT into karnety (ID_karnetu, data_zakupu, wazny_od, wazny_do, status_karnetu, Klienci_ID_klienta, Pracownicy_ID_pracownika, rodzaje_karnetow_ID_rodzaju_karnetu, promocje_id_promocji)
 	VALUES (15, DATE '2026-12-12', DATE '2026-12-12', DATE '2027-12-12', 'Aktywny', 14, 5, 3, 2);
 
@@ -305,47 +287,53 @@ INSERT INTO PLATNOSCI (ID_platnosci, kwota_transakcji, data_platnosci, status_pl
 INSERT into platnosci (ID_platnosci, kwota_transakcji, data_platnosci, status_platnosci, karnety_ID_karnetu, rodzaj_platnosci_ID_rodzaju_platnosci)
 	VALUES (15, 408.00, DATE '2026-12-10', 'Opłacona', 13, 1);
 INSERT INTO platnosci (ID_platnosci, kwota_transakcji, data_platnosci, status_platnosci, karnety_ID_karnetu, rodzaj_platnosci_ID_rodzaju_platnosci)
-	VALUES (16, 120.00, DATE '2026-12-11', 'Opłacona', 14, 3);
+	VALUES (16, 180.00, DATE '2026-12-11', 'Opłacona', 14, 3);
 INSERT INTO PLATNOSCI (ID_platnosci, kwota_transakcji, data_platnosci, status_platnosci, karnety_ID_karnetu, rodzaj_platnosci_ID_rodzaju_platnosci)
 	VALUES (17, 1237.50, DATE '2026-12-12', 'Opłacona', 15, 4);
 
--- wejscia do klubu
-INSERT INTO WEJSCIA_DO_KLUBU (ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta)
-	VALUES (2, DATE '2026-12-09', DATE '2026-12-09', 15, 3);
-INSERT into wejscia_do_klubu (ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta)
-	VALUES (3, DATE '2026-12-10', DATE '2026-12-10', 4, 4);
+-- 12. Wejscia do klubu
 INSERT INTO wejscia_do_klubu (ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta)
-	VALUES (4, DATE '2026-12-10', NULL, 22, 5);
+	VALUES (1, TO_DATE('2026-12-09 18:15', 'YYYY-MM-DD HH24:MI'), TO_DATE('2026-12-09 19:30', 'YYYY-MM-DD HH24:MI'), 12, 1);
 INSERT INTO WEJSCIA_DO_KLUBU (ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta)
-	VALUES (5, DATE '2026-12-11', DATE '2026-12-11', NULL, 6);
+	VALUES (2, TO_DATE('2026-12-09 17:00', 'YYYY-MM-DD HH24:MI'), TO_DATE('2026-12-09 18:30', 'YYYY-MM-DD HH24:MI'), 15, 3);
+INSERT into wejscia_do_klubu (ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta)
+	VALUES (3, TO_DATE('2026-12-10 08:30', 'YYYY-MM-DD HH24:MI'), TO_DATE('2026-12-10 09:45', 'YYYY-MM-DD HH24:MI'), 4, 4);
+INSERT INTO wejscia_do_klubu (ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta)
+	VALUES (4, TO_DATE('2026-12-15 20:00', 'YYYY-MM-DD HH24:MI'), NULL, 22, 5);
+INSERT INTO WEJSCIA_DO_KLUBU (ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta)
+	VALUES (5, TO_DATE('2026-11-25 16:30', 'YYYY-MM-DD HH24:MI'), TO_DATE('2026-11-25 17:50', 'YYYY-MM-DD HH24:MI'), NULL, 6);
 INSERT into WEJSCIA_DO_KLUBU (ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta)
-	VALUES (6, DATE '2026-12-11', DATE '2026-12-11', 8, 7);
+	VALUES (6, TO_DATE('2026-12-11 18:00', 'YYYY-MM-DD HH24:MI'), TO_DATE('2026-12-11 19:20', 'YYYY-MM-DD HH24:MI'), 8, 7);
 INSERT INTO wejscia_do_klubu (ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta)
-	VALUES (7, DATE '2026-12-12', NULL, NULL, 8);
+	VALUES (7, TO_DATE('2026-12-15 20:15', 'YYYY-MM-DD HH24:MI'), NULL, NULL, 8);
 INSERT INTO WEJSCIA_DO_KLUBU (ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta)
-	VALUES (8, DATE '2026-12-12', DATE '2026-12-12', 19, 1);
+	VALUES (8, TO_DATE('2026-12-15 20:34', 'YYYY-MM-DD HH24:MI'), null, 19, 1);
 INSERT into wejscia_do_klubu (ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta)
-	VALUES (9, DATE '2026-12-13', DATE '2026-12-13', 3, 10);
+	VALUES (9, TO_DATE('2026-12-13 17:30', 'YYYY-MM-DD HH24:MI'), TO_DATE('2026-12-13 18:45', 'YYYY-MM-DD HH24:MI'), 3, 10);
 INSERT INTO wejscia_do_klubu (ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta)
-	VALUES (10, DATE '2026-12-14', DATE '2026-12-14', 11, 12);
+	VALUES (10, TO_DATE('2026-12-14 16:00', 'YYYY-MM-DD HH24:MI'), TO_DATE('2026-12-14 17:15', 'YYYY-MM-DD HH24:MI'), 11, 12);
 INSERT INTO WEJSCIA_DO_KLUBU (ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta)
-	VALUES (11, DATE '2026-12-15', DATE '2026-12-15', 7, 14);
+	VALUES (11, TO_DATE('2026-12-15 19:10', 'YYYY-MM-DD HH24:MI'), TO_DATE('2026-12-15 20:30', 'YYYY-MM-DD HH24:MI'), 7, 14);
 
--- zajecia grupowe
+-- 13. Zajecia grupowe
+INSERT INTO zajecia_grupowe (ID_zajec, nazwa_zajec, data_zajec, czas_trwania, Pracownicy_ID_pracownika, sale_numer_sali)
+	VALUES (1, 'Trening obwodowy', TO_DATE('2026-12-10 18:00', 'YYYY-MM-DD HH24:MI'), 60, 2, 1);
 INSERT INTO ZAJECIA_GRUPOWE (ID_zajec, nazwa_zajec, data_zajec, czas_trwania, Pracownicy_ID_pracownika, sale_numer_sali)
-	VALUES (2, 'Crossfit dla początkujących', DATE '2026-12-11', 45, 3, 4);
+	VALUES (2, 'Crossfit dla początkujących', TO_DATE('2026-12-11 17:30', 'YYYY-MM-DD HH24:MI'), 45, 3, 4);
 INSERT into zajecia_grupowe (ID_zajec, nazwa_zajec, data_zajec, czas_trwania, Pracownicy_ID_pracownika, sale_numer_sali)
-	VALUES (3, 'Joga poranna', DATE '2026-12-12', 60, 8, 6);
+	VALUES (3, 'Joga poranna', TO_DATE('2026-12-12 08:30', 'YYYY-MM-DD HH24:MI'), 60, 8, 6);
 INSERT INTO zajecia_grupowe (ID_zajec, nazwa_zajec, data_zajec, czas_trwania, Pracownicy_ID_pracownika, sale_numer_sali)
-	VALUES (4, 'Boks techniczny', DATE '2026-12-14', 75, 3, 5);
+	VALUES (4, 'Boks techniczny', TO_DATE('2026-12-14 19:00', 'YYYY-MM-DD HH24:MI'), 75, 3, 5);
 INSERT INTO ZAJECIA_GRUPOWE (ID_zajec, nazwa_zajec, data_zajec, czas_trwania, Pracownicy_ID_pracownika, sale_numer_sali)
-	VALUES (5, 'Interwały cardio', DATE '2026-12-15', 45, 4, 3);
+	VALUES (5, 'Interwały cardio', TO_DATE('2026-12-15 18:00', 'YYYY-MM-DD HH24:MI'), 45, 4, 3);
 INSERT into ZAJECIA_GRUPOWE (ID_zajec, nazwa_zajec, data_zajec, czas_trwania, Pracownicy_ID_pracownika, sale_numer_sali)
-	VALUES (6, 'Zdrowy kręgosłup', DATE '2026-12-16', 50, 8, 1);
+	VALUES (6, 'Zdrowy kręgosłup', TO_DATE('2026-12-16 17:00', 'YYYY-MM-DD HH24:MI'), 50, 8, 1);
 INSERT INTO zajecia_grupowe (ID_zajec, nazwa_zajec, data_zajec, czas_trwania, Pracownicy_ID_pracownika, sale_numer_sali)
-	VALUES (7, 'Stretching wieczorny', DATE '2026-12-18', 45, 4, 6);
+	VALUES (7, 'Stretching wieczorny', TO_DATE('2026-12-18 19:30', 'YYYY-MM-DD HH24:MI'), 45, 4, 6);
 
--- zapisy na zajecia (klienci 2, 9, 12, 15 bez zapisow; zajecia 7 bez uczestnikow)
+-- 14. Zapisy na zajecia (klienci 2, 6, 9, 11, 12, 15 bez zapisow; zajecia 7 bez uczestnikow)
+INSERT INTO zapisy_na_zajecia (data_zapisu, Klienci_ID_klienta, zajecia_grupowe_ID_zajec)
+	VALUES (DATE '2026-12-09', 1, 1);
 INSERT INTO ZAPISY_NA_ZAJECIA (data_zapisu, Klienci_ID_klienta, zajecia_grupowe_ID_zajec)
 	VALUES (DATE '2026-12-09', 3, 1);
 INSERT into zapisy_na_zajecia (data_zapisu, Klienci_ID_klienta, zajecia_grupowe_ID_zajec)
@@ -361,7 +349,7 @@ INSERT INTO zapisy_na_zajecia (data_zapisu, Klienci_ID_klienta, zajecia_grupowe_
 INSERT INTO ZAPISY_NA_ZAJECIA (data_zapisu, Klienci_ID_klienta, zajecia_grupowe_ID_zajec)
 	VALUES (DATE '2026-12-11', 4, 3);
 INSERT into zapisy_na_zajecia (data_zapisu, Klienci_ID_klienta, zajecia_grupowe_ID_zajec)
-	VALUES (DATE '2026-12-11', 6, 3);
+	VALUES (DATE '2026-12-11', 1, 3);
 INSERT INTO zapisy_na_zajecia (data_zapisu, Klienci_ID_klienta, zajecia_grupowe_ID_zajec)
 	VALUES (DATE '2026-12-11', 8, 3);
 INSERT INTO ZAPISY_NA_ZAJECIA (data_zapisu, Klienci_ID_klienta, zajecia_grupowe_ID_zajec)
@@ -369,7 +357,7 @@ INSERT INTO ZAPISY_NA_ZAJECIA (data_zapisu, Klienci_ID_klienta, zajecia_grupowe_
 INSERT into ZAPISY_NA_ZAJECIA (data_zapisu, Klienci_ID_klienta, zajecia_grupowe_ID_zajec)
 	VALUES (DATE '2026-12-12', 3, 4);
 INSERT INTO zapisy_na_zajecia (data_zapisu, Klienci_ID_klienta, zajecia_grupowe_ID_zajec)
-	VALUES (DATE '2026-12-12', 11, 4);
+	VALUES (DATE '2026-12-12', 13, 4);
 INSERT INTO ZAPISY_NA_ZAJECIA (data_zapisu, Klienci_ID_klienta, zajecia_grupowe_ID_zajec)
 	VALUES (DATE '2026-12-13', 7, 5);
 INSERT into zapisy_na_zajecia (data_zapisu, Klienci_ID_klienta, zajecia_grupowe_ID_zajec)

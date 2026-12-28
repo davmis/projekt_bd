@@ -29,7 +29,7 @@ FROM PRACOWNICY p
 JOIN STANOWISKA s ON p.STANOWISKA_ID_STANOWISKA = s.ID_STANOWISKA 
 WHERE s.NAZWA_STANOWISKA  = 'Trener';
 
---6 zajecia w salach o pojemnosci wiekszej niz 20 osob
+--6 zajecia w salach o pojemnosci co najmniej 20 osob
 SELECT zg.nazwa_zajec, zg.data_zajec, zg.czas_trwania, s.numer_sali, s.maks_liczba_osob
 FROM ZAJECIA_GRUPOWE zg 
 JOIN SALE s ON zg.SALE_NUMER_SALI = s.NUMER_SALI 
@@ -42,14 +42,14 @@ JOIN ZAPISY_NA_ZAJECIA znz ON k.ID_KLIENTA = znz.KLIENCI_ID_KLIENTA
 WHERE znz.ZAJECIA_GRUPOWE_ID_ZAJEC = 1;
 
 --8 suma wplat w podziale na metody platnosci
-SELECT rp.typ_platnosci, sum(kwota_transakcji) AS "łączny przychód"
+SELECT rp.typ_platnosci, sum(p.kwota_transakcji) AS laczny_przychod
 FROM PLATNOSCI p 
 JOIN RODZAJ_PLATNOSCI rp ON p.RODZAJ_PLATNOSCI_ID_RODZAJU_PLATNOSCI = rp.ID_RODZAJU_PLATNOSCI
 WHERE p.STATUS_PLATNOSCI = 'Opłacona'
 GROUP BY rp.TYP_PLATNOSCI;
 
---9 liczba uczestnikow na kazdych zajecich grupowych
-SELECT zg.ID_zajec, zg.nazwa_zajec, count(Klienci_ID_klienta) AS "liczba uczestników"
+--9 liczba uczestnikow na zajeciach grupowych z zapisanymi osobami
+SELECT zg.ID_zajec, zg.nazwa_zajec, count(znz.Klienci_ID_klienta) AS liczba_uczestnikow
 FROM ZAJECIA_GRUPOWE zg 
 JOIN ZAPISY_NA_ZAJECIA znz ON zg.ID_ZAJEC = znz.ZAJECIA_GRUPOWE_ID_ZAJEC
 GROUP BY zg.ID_ZAJEC, zg.NAZWA_ZAJEC;
@@ -66,17 +66,21 @@ JOIN WEJSCIA_DO_KLUBU wdk ON k.ID_KLIENTA = wdk.KLIENCI_ID_KLIENTA
 WHERE wdk.DATA_CZAS_WYJSCIA IS NULL;
 
 --12 zestawienie karnetow z opcjonalna promocja
-SELECT k.ID_karnetu, k.status_karnetu, p.nazwa_promocji, p.procent_znizki
-FROM KARNETY k 
-LEFT JOIN PROMOCJE p ON k.PROMOCJE_ID_PROMOCJI = p.ID_PROMOCJI;
+SELECT k.imie, k.nazwisko, rk.nazwa_karnetu, rk.cena_regularna,
+       NVL(p.nazwa_promocji, 'Brak promocji') AS promocja,
+       NVL(p.procent_znizki, 0) AS znizka_procent
+FROM karnety ka
+JOIN Klienci k ON ka.Klienci_ID_klienta = k.ID_klienta
+JOIN rodzaje_karnetow rk ON ka.rodzaje_karnetow_ID_rodzaju_karnetu = rk.ID_rodzaju_karnetu
+LEFT JOIN promocje p ON ka.promocje_id_promocji = p.id_promocji;
 
 --13 zajecia z co najmniej 3 uczestnikami posortowane malejaco
-SELECT zg.ID_zajec, zg.nazwa_zajec, count(Klienci_ID_klienta) AS "liczba uczestników"
+SELECT zg.ID_zajec, zg.nazwa_zajec, count(znz.Klienci_ID_klienta) AS liczba_uczestnikow
 FROM ZAJECIA_GRUPOWE zg 
 JOIN ZAPISY_NA_ZAJECIA znz ON zg.ID_ZAJEC = znz.ZAJECIA_GRUPOWE_ID_ZAJEC
 GROUP BY zg.ID_ZAJEC, zg.NAZWA_ZAJEC
-HAVING COUNT(KLIENCI_ID_KLIENTA) >=3
-ORDER BY "liczba uczestników" DESC;
+HAVING COUNT(znz.KLIENCI_ID_KLIENTA) >=3
+ORDER BY LICZBA_UCZESTNIKOW DESC;
 
 --14 zajecia na ktore nikt sie nie zapisal
 SELECT zg.ID_zajec, zg.nazwa_zajec, zg.data_zajec
