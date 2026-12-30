@@ -27,7 +27,7 @@ DELETE FROM stanowiska WHERE ID_STANOWISKA = 1;
 
 -- cyfry w imieniu pracownika. Oczekiwany blad: ORA-02290
 INSERT INTO PRACOWNICY (ID_pracownika, imie, nazwisko, nr_telefonu, email, stanowiska_ID_stanowiska)
-	VALUES (99, 'Bolek123', 'Czub', '+48123456789', 'bolek@gmail.com', 1);
+	VALUES (99, 'Adam123', 'Kowal', '+48123456789', 'adam@gmail.com', 1);
 
 -- ujemna kwota platnosci. Oczekiwany blad: ORA-02290
 INSERT INTO PLATNOSCI (ID_platnosci, kwota_transakcji, data_platnosci, status_platnosci,
@@ -54,12 +54,12 @@ DELETE FROM ZAJECIA_GRUPOWE WHERE ID_zajec = 999;
 -- zly pesel (za krotki). Oczekiwany blad: ORA-02290
 INSERT INTO KLIENCI (ID_klienta, imie, nazwisko, PESEL, nr_telefonu, email, ulica, 
 	nr_budynku, nr_mieszkania, kody_pocztowe_kod_pocztowy)
-	VALUES (99, 'Anna', 'Gruba', '12345', '+48111222333', 'gruba_anka@gmail.com', 'Staszica', '67', NULL, '35-001');
+	VALUES (99, 'Anna', 'Testowa', '12345', '+48111222333', 'testowa_anka@gmail.com', 'Staszica', '67', NULL, '35-001');
 
 -- zly e-mail (bez @). Oczekiwany blad: ORA-02290
 INSERT INTO KLIENCI (ID_klienta, imie, nazwisko, PESEL, nr_telefonu, email, ulica, 
 	nr_budynku, nr_mieszkania, kody_pocztowe_kod_pocztowy)
-	VALUES (989, 'Basia', 'Gruba', '12345678912', '+48111222433', 'gruba_basia_gmail.com', 'Staszica', '68', NULL, '35-001');
+	VALUES (989, 'Basia', 'Testowa', '12345678912', '+48111222433', 'testowa_basia_gmail.com', 'Staszica', '68', NULL, '35-001');
 
 -- nieistniejacy status (zawieszony). Oczekiwany blad: ORA-02290
 INSERT INTO karnety (ID_karnetu, data_zakupu, wazny_od, wazny_do, status_karnetu,
@@ -78,7 +78,7 @@ INSERT INTO ZAPISY_NA_ZAJECIA (data_zapisu, Klienci_ID_klienta, zajecia_grupowe_
 
 --poprawne dane
 INSERT INTO PRACOWNICY (ID_pracownika, imie, nazwisko, nr_telefonu, email, stanowiska_ID_stanowiska)
-	VALUES (99, 'Bolek', 'Czub', '+48123456789', 'bolek@gmail.com', 1);
+	VALUES (99, 'Adam', 'Kowal', '+48123456789', 'Adam@gmail.com', 1);
 
 INSERT INTO WEJSCIA_DO_KLUBU (ID_wejscia, data_czas_wejscia, data_czas_wyjscia, nr_szafki, Klienci_ID_klienta)
 	VALUES (99, TO_DATE('2026-12-20 18:00', 'YYYY-MM-DD HH24:MI'), NULL, NULL, 1);
